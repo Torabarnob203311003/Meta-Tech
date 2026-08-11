@@ -1,0 +1,23 @@
+/* Mega menu open/close animation.
+   Kept mounted so pointer can travel from the trigger into the panel without
+   the menu unmounting mid-motion. Only opacity / transform change here — fast,
+   subtle, and consistent with the brand's clean look. */
+
+.navbar-mega {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s linear;
+}
+
+.navbar-mega.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
