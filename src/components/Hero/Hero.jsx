@@ -1,7 +1,13 @@
+import { useState } from "react";
 import Button from "../common/Button";
 import PlayButton from "../common/PlayButton";
+import VideoModal from "./VideoModal";
+import heroImage from "../../assets/images/banner_image.png";
+import "./Hero.css";
 
 const Hero = ({ hero }) => {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+
   if (!hero) return null;
 
   return (
@@ -28,38 +34,33 @@ const Hero = ({ hero }) => {
           </div>
         </div>
 
-     {/* Hero image with watermark and play button */}
-<div className="relative mt-12 md:mt-16">
-  {/* SVG Definition for the top notch cutout */}
-  <svg className="absolute w-0 h-0" aria-hidden="true">
-    <defs>
-      <clipPath id="hero-notch-clip" clipPathUnits="objectBoundingBox">
-        <path d="M 0,0 L 0.41,0 C 0.43,0 0.44,0.06 0.45,0.14 C 0.46,0.24 0.47,0.30 0.50,0.30 C 0.53,0.30 0.54,0.24 0.55,0.14 C 0.56,0.06 0.57,0 0.59,0 L 1,0 L 1,1 L 0,1 Z" />
-      </clipPath>
-    </defs>
-  </svg>
+        {/* Single hero media component */}
+        <div className="relative mt-10 md:mt-14">
+          {/* Image container — concave top-center notch via .hero-image-container
+              mask in Hero.css. The image carries the METATECH typography itself,
+              so no extra text overlay is added. */}
+          <div className="hero-image-container relative overflow-hidden rounded-3xl aspect-[16/9] md:aspect-[16/8] bg-[#032019]">
+            <img
+              src={heroImage}
+              alt="MetaTech technology team"
+              className="h-full w-full object-cover"
+            />
+          </div>
 
-  {/* Main image container with clip path */}
-  <div 
-    className="relative rounded-3xl overflow-hidden aspect-[16/8] md:aspect-[16/6] bg-gradient-to-br from-primary via-[#013d30] to-accent-secondary/30"
-    style={{ clipPath: "url(#hero-notch-clip)" }}
-  >
-    <span
-      className="watermark-text absolute bottom-4 left-1/2 -translate-x-1/2 text-[16vw] md:text-[8vw] font-bold tracking-wider text-white/40 select-none pointer-events-none uppercase z-10"
-      aria-hidden="true"
-    >
-      {hero.watermark}
-    </span>
-  </div>
-
-  {/* Top Notch Play Button */}
-  <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
-    <div className="bg-[#032019] p-3 rounded-full shadow-lg">
-      <PlayButton size="lg" />
-    </div>
-  </div>
-</div>
+          {/* The one and only play button */}
+          <PlayButton
+            className="hero-play-button"
+            size="lg"
+            onClick={() => setIsVideoOpen(true)}
+          />
+        </div>
       </div>
+
+      <VideoModal
+        open={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        videoUrl={hero.videoUrl}
+      />
     </section>
   );
 };

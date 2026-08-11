@@ -1,0 +1,70 @@
+/* Hero video modal opening animations.
+   Backdrop fades in; the centered video panel scales from 0.95 -> 1.
+   Subtle and fast (~300ms), matching the MetaTech brand. */
+
+@keyframes video-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes video-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: video-backdrop-in 0.3s ease;
+}
+
+.video-modal-panel {
+  animation: video-panel-in 0.3s ease;
+}
+
+/* Hero media — a subtle concave notch at the top-center so the single play button
+   sits in a clean dark-green cup (no giant circle, no deep triangle). The mask
+   removes a small semicircle at the top-center of the image, revealing the dark
+   container/page background behind it. */
+.hero-image-container {
+  --hero-notch: clamp(32px, 6.5vw, 42px);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 0%,
+    transparent 0,
+    transparent calc(var(--hero-notch) - 1px),
+    #000 var(--hero-notch)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 0%,
+    transparent 0,
+    transparent calc(var(--hero-notch) - 1px),
+    #000 var(--hero-notch)
+  );
+}
+
+.hero-play-button {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+
