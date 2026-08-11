@@ -1,14 +1,12 @@
-const ServiceCard = ({ title, description, highlight = false }) => {
+const ServiceCard = ({ title, description }) => {
   return (
     <div
-      className={`rounded-3xl p-8 h-full transition-transform hover:-translate-y-1 ${
-        highlight
-          ? "bg-primary text-white"
-          : "bg-white text-black shadow-sm"
-      }`}
+      className="group relative flex w-full max-w-[457px] h-[450px] flex-col items-center justify-center gap-[10px] rounded-[15px] border border-black/10 bg-white p-[30px] mt-8 text-center transition-colors duration-500 ease-in-out hover:bg-primary"
     >
-      <h4 className="text-lg md:text-xl font-semibold mb-3">{title}</h4>
-      <p className={`text-sm md:text-base ${highlight ? "text-white/70" : "text-black/60"}`}>
+      <h4 className="mb-3 text-lg font-semibold text-black transition-colors duration-500 ease-in-out group-hover:text-accent md:text-xl">
+        {title}
+      </h4>
+      <p className="translate-y-4 text-sm text-black/60 opacity-0 transition-all duration-500 ease-in-out group-hover:translate-y-0 group-hover:text-white/70 group-hover:opacity-100 md:text-base">
         {description}
       </p>
     </div>

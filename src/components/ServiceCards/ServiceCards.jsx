@@ -10,7 +10,6 @@ const ServiceCards = ({ cards }) => {
           key={card.id}
           title={card.title}
           description={card.description}
-          highlight={card.mobileHighlight}
         />
       ))}
     </div>
