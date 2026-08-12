@@ -10,6 +10,104 @@ const Navbar = ({ navbar }) => {
   const [megaOpen, setMegaOpen] = useState(false); // desktop mega menu
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false); // mobile solutions submenu
 
+  const renderIcon = (name) => {
+    switch (name) {
+      case "sparkle":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 2l1.5 4 4 1.5-4 1.5L12 14l-1.5-4-4-1.5 4-1.5L12 2z" />
+          </svg>
+        );
+      case "chart":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 19v-7" />
+            <path d="M9 19v-4" />
+            <path d="M14 19v-10" />
+            <path d="M19 19v-2" />
+          </svg>
+        );
+      case "cpu":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 3v4" />
+            <path d="M15 3v4" />
+            <path d="M9 21v-4" />
+            <path d="M15 21v-4" />
+            <path d="M3 9h4" />
+            <path d="M3 15h4" />
+            <path d="M21 9h-4" />
+            <path d="M21 15h-4" />
+          </svg>
+        );
+      case "bolt":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+          </svg>
+        );
+      case "code":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 18l-6-6 6-6" />
+            <path d="M15 6l6 6-6 6" />
+          </svg>
+        );
+      case "globe":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15 15 0 0 1 0 20" />
+          </svg>
+        );
+      case "phone":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2H7a2 2 0 0 1 2 1.72 12.91 12.91 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.91 12.91 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        );
+      case "cloud":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 17.58A5 5 0 0 0 16 9h-1.26A8 8 0 1 0 4 16.25" />
+            <path d="M16 16h-1" />
+          </svg>
+        );
+      case "users":
+      case "team":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        );
+      case "person":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        );
+      case "compass":
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+        );
+      default:
+        return (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+        );
+    }
+  };
+
   const openTimer = useRef(null);
   const closeTimer = useRef(null);
 
@@ -181,22 +279,34 @@ const Navbar = ({ navbar }) => {
                 </button>
 
                 {mobileSolutionsOpen && (
-                  <div className="mt-3 ml-1 border-l border-white/15 pl-4 flex flex-col gap-3">
+                  <div className="mt-3 ml-1 border-l border-white/15 pl-4 flex flex-col gap-4">
                     {solutionCategories.map((category) => (
                       <div key={category.title}>
-                        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
                           {category.title}
                         </p>
-                        {category.items.map((item) => (
-                          
-                           <a key={item.title}
-                            href={item.href || "#"}
-                            className="block py-1.5 text-sm text-white/80 font-medium hover:text-white"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {item.title}
-                          </a>
-                        ))}
+                        <div className="space-y-3">
+                          {category.items.map((item) => (
+                            <a
+                              key={item.title}
+                              href={item.href || "#"}
+                              className="group flex items-start gap-3 rounded-3xl border border-white/10 bg-white/5 p-3 transition hover:bg-white/10"
+                              onClick={() => setIsOpen(false)}
+                            >
+                              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-2xl bg-white/10 text-white">
+                                {renderIcon(item.icon)}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-sm font-semibold text-white/90 group-hover:text-white">
+                                  {item.title}
+                                </span>
+                                <span className="mt-1 block text-xs leading-5 text-white/60">
+                                  {item.description}
+                                </span>
+                              </span>
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     ))}
                   </div>
