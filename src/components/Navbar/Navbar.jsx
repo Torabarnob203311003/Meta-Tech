@@ -52,7 +52,7 @@ const Navbar = ({ navbar }) => {
 
   return (
     <header className="sticky top-4 z-50 container-max">
-      <div className="relative bg-[#FFFFFF40] backdrop-blur rounded-full px-4 md:px-6 py-3 flex items-center justify-between shadow-lg">
+      <div className="relative bg-[#FFFFFF40] backdrop-blur rounded-full px-3 py-3 flex items-center justify-between shadow-lg">
         <span className="font-bold text-lg md:text-xl tracking-tight">
           <img className="w-[154.98px] h-[24.57px]" src={Logo} alt="MetaTech logo" />
         </span>

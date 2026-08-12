@@ -8,20 +8,20 @@ const Credibility = ({ credibility }) => {
   return (
     <section
       id="credibility"
-      className="overflow-hidden bg-[#3FA35E] px-6 py-10 text-white md:px-14 md:py-16"
+      className="overflow-hidden bg-[#3FA35E] px-6 pt-8 text-white md:px-10 pb-12"
     >
       {/* Top logo */}
-      <div className="mb-10 md:mb-16 md:ml-52">
+      <div className="mb-6 md:mb-10 md:ml-52">
         <img src={Logo2} alt="AmICredible logo" className="h-11 w-auto" />
       </div>
 
-      <div className="container-max grid items-center gap-10 md:grid-cols-2 md:gap-16">
+      <div className="container-max grid items-center gap-8 md:grid-cols-2 md:gap-12">
         {/* Left: text content */}
         <div className="flex flex-col justify-center">
-          <h2 className="mb-6 max-w-md text-3xl font-extrabold leading-[1.15] md:text-[2.75rem]">
+          <h2 className="mb-3 max-w-md text-3xl font-extrabold leading-[1.15] md:text-[2.75rem]">
             {credibility.heading}
           </h2>
-          <p className="mb-8 max-w-sm text-sm text-white/80 md:text-base">
+          <p className="mb-5 max-w-sm text-sm text-white/80 md:text-base">
             {credibility.description}
           </p>
       <Button href={credibility.cta.href} variant="ghost" className="w-fit rounded-xl">

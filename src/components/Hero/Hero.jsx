@@ -11,9 +11,9 @@ const Hero = ({ hero }) => {
   if (!hero) return null;
 
   return (
-    <section className="bg-[#032019] font-['Bricolage_Grotesque'] text-white -mt-20 pt-10 md:pt-60 pb-16 md:pb-24">
+    <section className="bg-[#032019] font-['Bricolage_Grotesque'] text-white -mt-20 pt-10 md:pt-24 pb-12 md:pb-16">
       <div className="max-w-[1440px] w-full mx-auto px-4 md:px-6">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-24 items-start">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
           <h1 className="font-['Bricolage_Grotesque'] font-[800] text-[78px] leading-[72px] tracking-[-0.05em] capitalize">
             {hero.heading.map((part, idx) => (
               <span key={idx} className={part.accent ? "text-accent" : "text-white"}>
@@ -23,7 +23,7 @@ const Hero = ({ hero }) => {
           </h1>
 
           <div className="flex flex-col gap-6 md:pt-4">
-            <p className="font-['Manrope'] font-medium text-[#FFFFFF]/80 text-[21px] leading-[1.25] w-[390px] tracking-[0.02em]">
+            <p className="font-['Manrope'] font-medium text-[#FFFFFF]/80 text-[21px] leading-[1.25] tracking-[0.02em]">
               {hero.subtext}
             </p>
             <div>
@@ -35,7 +35,7 @@ const Hero = ({ hero }) => {
         </div>
 
         {/* Single hero media component */}
-        <div className="relative mt-10 md:mt-14">
+        <div className="relative mt-8 md:mt-10">
           {/* Image container — concave top-center notch via .hero-image-container
               mask in Hero.css. The image carries the METATECH typography itself,
               so no extra text overlay is added. */}

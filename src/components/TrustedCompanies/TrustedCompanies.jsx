@@ -18,7 +18,7 @@ const TrustedCompanies = ({ trustedCompanies }) => {
   const heading = trustedCompanies?.heading;
 
   return (
-    <section className="bg-[#032019] text-white pb-16 md:pb-20">
+    <section className="bg-[#032019] text-white pb-8 md:pb-12">
       <div className="container-max flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
         <p className="text-white/70 text-lg md:text-xl max-w-xs whitespace-pre-line">
           {heading}
@@ -28,7 +28,7 @@ const TrustedCompanies = ({ trustedCompanies }) => {
             {logos.map((logo) => (
               <div
                 key={logo.alt}
-                className="py-8 px-6 flex items-center justify-center min-h-[110px] md:min-h-[130px]"
+                className="py-6 px-6 flex items-center justify-center min-h-[110px] md:min-h-[130px]"
               >
                 <img
                   src={logo.src}

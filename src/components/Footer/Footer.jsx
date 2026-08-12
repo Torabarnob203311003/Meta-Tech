@@ -6,10 +6,10 @@ const Footer = () => {
       {/* Decorative top edge */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
-      <div className="container-max relative z-10 px-4 pb-8 pt-6">
+      <div className="container-max relative z-10 px-4 pb-4 pt-4">
 
         {/* Top row: copyright | legal links | social links */}
-        <div className="mb-12 flex flex-col items-center justify-between gap-4 border-b border-white/10 pb-6 text-[11px] uppercase tracking-[0.2em] md:flex-row md:text-xs">
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 border-b border-white/10 pb-6 text-[11px] uppercase tracking-[0.2em] md:flex-row md:text-xs">
 
           {/* Left */}
           <p className="text-white/60">

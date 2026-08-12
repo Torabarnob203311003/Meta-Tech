@@ -10,10 +10,10 @@ const Services = ({ services, serviceCards }) => {
   const activeService = services.find((s) => s.id === activeId) || services[0];
 
   return (
-    <section id="services" className="bg-surface py-16 md:py-24">
+    <section id="services" className="bg-surface py-8 md:py-12">
       <div className="container-max">
         {/* Tabs */}
-        <div className="flex overflow-x-auto no-scrollbar gap-2 mb-12 md:mb-16 md:justify-center">
+        <div className="flex overflow-x-auto no-scrollbar gap-2 mb-8 md:mb-12 md:justify-center">
           {services.map((service) => {
             const isActive = service.id === activeService.id;
             return (
@@ -34,15 +34,15 @@ const Services = ({ services, serviceCards }) => {
         </div>
 
         {/* Active service content */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
           <span className="text-[6rem] md:text-[9rem] leading-none font-bold text-black/10">
             {activeService.number}
           </span>
           <div>
-            <h3 className="text-2xl md:text-4xl font-semibold mb-4">
+            <h3 className="text-2xl md:text-4xl font-semibold mb-3">
               {activeService.title}
             </h3>
-            <p className="text-black/60 text-base md:text-lg mb-8 max-w-xl">
+            <p className="text-black/60 text-base md:text-lg mb-6 max-w-xl">
               {activeService.description}
             </p>
             <Button href={activeService.cta.href} variant="dark">

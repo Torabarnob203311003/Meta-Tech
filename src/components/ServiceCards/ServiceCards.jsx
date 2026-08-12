@@ -4,7 +4,7 @@ const ServiceCards = ({ cards }) => {
   if (!cards || cards.length === 0) return null;
 
   return (
-    <div className="grid md:grid-cols-3 gap-6 mt-16 md:mt-20">
+    <div className="grid md:grid-cols-3 gap-4 mt-8 md:mt-12">
       {cards.map((card) => (
         <ServiceCard
           key={card.id}
