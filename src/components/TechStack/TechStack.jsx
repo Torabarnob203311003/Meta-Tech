@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import TechnologyCard from "./TechnologyCard";
 
-import ReactLogo from "../../assets/icons/react.png";
+import ReactLogo from "../../assets/icons/React.png";
 import NextLogo from "../../assets/icons/next-js.png";
 import TailwindLogo from "../../assets/icons/tailwind.png";
 import TypescriptLogo from "../../assets/icons/TypeScript.png";
 import AngularLogo from "../../assets/icons/Angular.png";
 import VueLogo from "../../assets/icons/vuejs.png";
 import GoLogo from "../../assets/icons/go.png";
-import PythonLogo from "../../assets/icons/python.png";
+import PythonLogo from "../../assets/icons/Python.png";
 import NodeLogo from "../../assets/icons/Node.png";
 import DotnetLogo from "../../assets/icons/NET.png";
 import RubyLogo from "../../assets/icons/ruby.png";

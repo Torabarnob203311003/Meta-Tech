@@ -1,6 +1,6 @@
 import Button from "../common/Button";
 import LaptopDemo from "../../assets/images/laptop.png";
-import Logo2 from "../../assets/images/logo2.png";
+import Logo2 from "../../assets/images/Logo2.png";
 
 const Credibility = ({ credibility }) => {
   if (!credibility) return null;
