@@ -44,7 +44,6 @@ const TECH_STACK = [
   { name: "HTML5", logo: Html5Logo, scale: 1.9 },
 ];
 
-
 // Split into 3 rows of 6 unique icons each (no repeats within a row or across rows)
 const ROW_1 = TECH_STACK.slice(0, 6);
 const ROW_2 = TECH_STACK.slice(6, 12);
@@ -57,7 +56,7 @@ const MarqueeRow = ({ items, direction = "left", speed = 30 }) => {
   return (
     <div className="relative overflow-hidden">
       <motion.div
-        className="flex w-max gap-4"
+        className="flex w-max gap-3 sm:gap-4 md:gap-4 lg:gap-5"
         animate={{
           x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
         }}
@@ -77,19 +76,12 @@ const MarqueeRow = ({ items, direction = "left", speed = 30 }) => {
 
 const TechStack = ({ technologies }) => {
   return (
-    <section className="overflow-hidden bg-white py-16 md:py-20">
-      <div className="container-max mb-10 flex flex-col gap-6 md:flex-row md:gap-12">
+    <section className="overflow-hidden bg-white py-10 sm:py-12 md:py-16 lg:py-18 xl:py-20">
+      <div className="container-max mb-8 sm:mb-9 md:mb-10 flex flex-col gap-4 sm:gap-5 md:flex-row md:gap-8 lg:gap-10 xl:gap-12">
         {/* Div 1: label */}
-        <div className="shrink-0 md:w-32">
+        <div className="shrink-0 md:w-24 lg:w-28 xl:w-32">
           <p
-            className="text-[#161616]"
-            style={{
-              fontFamily: "Manrope",
-              fontWeight: 600,
-              fontSize: "18px",
-              lineHeight: "24px",
-              letterSpacing: "-0.9px",
-            }}
+            className="text-[#161616] font-['Manrope'] font-semibold text-[15px] leading-[20px] sm:text-[16px] sm:leading-[22px] md:text-[17px] md:leading-[23px] lg:text-[18px] lg:leading-[24px] tracking-[-0.9px]"
           >
             {technologies?.label || "Tech Stacks /"}
           </p>
@@ -98,26 +90,12 @@ const TechStack = ({ technologies }) => {
         {/* Div 2: heading + description */}
         <div className="md:flex-1">
           <h2
-            className="mb-4 text-[#161616]"
-            style={{
-              fontFamily: "Bricolage Grotesque",
-              fontWeight: 800,
-              fontSize: "32px",
-              lineHeight: "36px",
-              letterSpacing: "-1.6px",
-            }}
+            className="mb-3 sm:mb-4 text-[#161616] font-['Bricolage_Grotesque'] font-extrabold text-[22px] leading-[26px] sm:text-[24px] sm:leading-[28px] md:text-[27px] md:leading-[30px] lg:text-[30px] lg:leading-[34px] xl:text-[32px] xl:leading-[36px] tracking-[-1.6px]"
           >
             {technologies?.heading || "Built With Modern Technologies"}
           </h2>
           <p
-            className="max-w-2xl text-[#464545]"
-            style={{
-              fontFamily: "Manrope",
-              fontWeight: 200,
-              fontSize: "20px",
-              lineHeight: "27px",
-              letterSpacing: "-0.54px",
-            }}
+            className="max-w-2xl text-[#464545] font-['Manrope'] font-light text-[14px] leading-[20px] sm:text-[16px] sm:leading-[22px] md:text-[17px] md:leading-[23px] lg:text-[18px] lg:leading-[25px] xl:text-[20px] xl:leading-[27px] tracking-[-0.54px]"
           >
             {technologies?.description ||
               "We use modern, reliable technologies to design, build, and scale high-performance software systems. Our team works with proven tools to deliver secure, scalable, production-ready solutions."}
@@ -125,7 +103,7 @@ const TechStack = ({ technologies }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 mt-16">
+      <div className="flex flex-col gap-3 sm:gap-4 mt-10 sm:mt-12 md:mt-14 lg:mt-16">
         {/* top row: 6 unique icons, scrolls left */}
         <MarqueeRow items={ROW_1} direction="left" speed={28} />
         {/* middle row: 6 unique icons, scrolls right — opposite direction from top/bottom */}
