@@ -27,7 +27,7 @@ const About = ({ about }) => {
         >
           {about.label}
         </p>
-        <p className="max-w-2xl text-[#000000]">
+        <p className="about-title max-w-2xl text-[#000000]">
           <span
             style={{
               fontFamily: "Bricolage Grotesque",

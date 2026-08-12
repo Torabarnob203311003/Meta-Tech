@@ -15,7 +15,7 @@ const Services = ({ services, serviceCards }) => {
         <div className="grid md:grid-cols-[140px_1fr] gap-6 md:gap-64 items-center">
           {/* Left: number */}
           <div>
-            <span className="text-6xl md:text-9xl font-extrabold leading-none text-black">
+            <span className="services-number text-6xl md:text-9xl font-extrabold leading-none text-black">
               {activeService.number}
             </span>
           </div>

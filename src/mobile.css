@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Mobile-first responsive overrides
+   --------------------------------------------------------------------------
+   The desktop layout (>1024px) is left completely untouched. Every rule in
+   this file is scoped to smaller screens via media queries, so it only
+   applies on mobile/tablet.
+
+   Breakpoints:
+     mobile  <768px
+     tablet  768px – 1024px
+     desktop >1024px
+   ========================================================================== */
+
+/* --- Small phones (<480px): primary CTAs go full-width (min 44px tap height) --- */
+@media (max-width: 479px) {
+  .hero-cta a,
+  #services a[class*="rounded-full"] {
+    width: 100%;
+  }
+}
+
+/* --- Tablet (768px – 1024px) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* 78px headline is cramped in a two-column tablet grid */
+  .hero-title {
+    font-size: 52px;
+    line-height: 1.05;
+  }
+}
+
+/* --- Shared tablet + mobile fixes (<=1024px) --- */
+@media (max-width: 1024px) {
+  /* Hero subtext used a fixed 390px width that overflows narrow screens */
+  .hero-sub {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --- Mobile (<768px) --- */
+@media (max-width: 767px) {
+  /* ---------- Hero ---------- */
+
+  /* Clear the floating pill nav on small screens */
+  .hero-section {
+    padding-top: 7rem;
+  }
+
+  /* Headline: 28–36px, bold, left-aligned (accent highlights already in JSX) */
+  .hero-title {
+    font-size: clamp(28px, 8.5vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  /* Subheading: 14–16px muted text, max 2–3 lines, full width */
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Vertical spacing: 16–24px between headline, subtext and CTA */
+  .hero-sub-block {
+    gap: 16px;
+  }
+
+  .hero-grid {
+    gap: 20px;
+  }
+
+  /* Full-bleed media: negate the container's px-4 side padding */
+  .hero-media {
+    margin-top: 24px;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+
+  /* Locked aspect ratio keeps the image from distorting on small screens */
+  .hero-media-card {
+    border-radius: 0;
+    aspect-ratio: 4 / 5;
+    /* Remove the desktop "notch" mask — mobile uses a clean full-bleed frame */
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  /* Subtle bottom gradient so the play button reads clearly */
+  .hero-media-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(3, 32, 25, 0) 55%,
+      rgba(3, 32, 25, 0.55) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Play button (play.png icon): centered on the media, comfy tap target */
+  .hero-play-btn {
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 88px;
+    height: 88px;
+  }
+
+  /* ---------- Navbar ---------- */
+  /* Hamburger toggle: 44px+ tap target */
+  .mobile-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* ---------- About ---------- */
+  /* 32px inline heading → scale down ~30% */
+  .about-title span {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* ---------- Services ---------- */
+  .services-number {
+    font-size: 3rem;
+  }
+
+  /* ---------- Service cards ---------- */
+  .service-card {
+    width: 100% !important;
+    height: 320px !important;
+    padding: 24px !important;
+    margin-top: 4px;
+  }
+
+  .service-card h4 {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Cards reveal their description on hover — not available on touch.
+     Always show it on mobile instead. */
+  .service-card p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ---------- Footer ---------- */
+  footer nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+  }
+}

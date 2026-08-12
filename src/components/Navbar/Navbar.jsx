@@ -115,7 +115,7 @@ const Navbar = ({ navbar }) => {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="md:hidden text-white p-2"
+          className="mobile-nav-toggle md:hidden text-white p-2"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           onClick={() => {
