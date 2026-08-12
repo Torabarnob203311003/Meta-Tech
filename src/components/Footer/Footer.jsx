@@ -61,3 +61,14 @@ const Footer = () => {
 };
 
 export default Footer;
+                      <div className="relative flex w-full justify-center overflow-hidden">
+                        <img
+                          src={FooterLogo}
+                          alt="MetaTech"
+                          className="h-auto w-full max-w-full md:max-w-[1440px] select-none object-contain"
+                          style={{
+                            maskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+                            WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+                          }}
+                        />
+                      </div>

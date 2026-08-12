@@ -8,11 +8,11 @@ const Credibility = ({ credibility }) => {
   return (
     <section
       id="credibility"
-      className="overflow-hidden bg-[#3FA35E] px-6 pt-8 text-white md:px-10 pb-12"
+      className="overflow-hidden bg-[#3FA35E] px-4 sm:px-6 pt-8 text-white md:px-10 pb-12"
     >
       {/* Top logo */}
-      <div className="mb-6 md:mb-10 md:ml-52">
-        <img src={Logo2} alt="AmICredible logo" className="h-11 w-auto" />
+      <div className="mb-6 md:mb-10">
+        <img src={Logo2} alt="AmICredible logo" className="h-10 md:h-11 w-auto mx-auto md:ml-0" />
       </div>
 
       <div className="container-max grid items-center gap-8 md:grid-cols-2 md:gap-12">
@@ -29,12 +29,12 @@ const Credibility = ({ credibility }) => {
 </Button>
         </div>
 
-        {/* Right: laptop image, bleeding to right/bottom edges */}
-        <div className="relative flex w-full items-end justify-end self-end   md:pb-36">
+        {/* Right: laptop image, adaptively sized */}
+        <div className="relative flex w-full items-end justify-center md:justify-end self-end md:pb-36">
           <img
             src={LaptopDemo}
             alt="Product preview"
-            className="h-auto w-full max-w-2xl object-contain"
+            className="h-auto w-full max-w-xl md:max-w-2xl object-contain"
           />
         </div>
       </div>

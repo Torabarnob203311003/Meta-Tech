@@ -78,7 +78,7 @@ const MarqueeRow = ({ items, direction = "left", speed = 30 }) => {
 const TechStack = ({ technologies }) => {
   return (
     <section className="overflow-hidden bg-white py-16 md:py-20">
-      <div className="container-max mb-10 flex flex-col gap-6 md:flex-row md:gap-72">
+      <div className="container-max mb-10 flex flex-col gap-6 md:flex-row md:gap-12">
         {/* Div 1: label */}
         <div className="shrink-0 md:w-32">
           <p

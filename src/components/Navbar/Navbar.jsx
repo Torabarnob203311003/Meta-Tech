@@ -52,12 +52,12 @@ const Navbar = ({ navbar }) => {
 
   return (
     <header
-      className="sticky top-4 z-50 container-max"
+      className="fixed top-4 left-0 right-0 z-50 container-max"
       style={{ fontFamily: "'Manrope', sans-serif" }}
     >
       <div className="relative bg-[#FFFFFF40] backdrop-blur rounded-3xl px-4 py-4 flex items-center justify-between shadow-lg">
         <span className="font-bold text-lg md:text-xl tracking-tight">
-          <img className="w-[154.98px] h-[24.57px]" src={Logo} alt="MetaTech logo" />
+          <img className="w-[140px] md:w-[155px] h-auto" src={Logo} alt="MetaTech logo" />
         </span>
 
         {/* Desktop nav */}
@@ -92,7 +92,7 @@ const Navbar = ({ navbar }) => {
               </button>
             ) : (
               
-            <a    key={link.label}
+               <a key={link.label}
                 href={link.href}
                 className="text-white/90 hover:text-white text-md font-medium"
               >
@@ -150,7 +150,7 @@ const Navbar = ({ navbar }) => {
       {/* Mobile menu panel */}
       {isOpen && (
         <nav
-          className="md:hidden mt-2 bg-[#4a5c52] rounded-3xl px-6 py-6 flex flex-col gap-4 shadow-lg"
+          className="md:hidden mt-2 bg-[#4a5c52] rounded-3xl px-6 py-6 flex flex-col gap-4 shadow-lg max-h-[calc(100vh-6rem)] overflow-y-auto"
           aria-label="Mobile"
         >
           {navbar.links.map((link) =>
@@ -189,7 +189,7 @@ const Navbar = ({ navbar }) => {
                         </p>
                         {category.items.map((item) => (
                           
-                          <a  key={item.title}
+                           <a key={item.title}
                             href={item.href || "#"}
                             className="block py-1.5 text-sm text-white/80 font-medium hover:text-white"
                             onClick={() => setIsOpen(false)}
@@ -204,7 +204,7 @@ const Navbar = ({ navbar }) => {
               </div>
             ) : (
               
-              <a  key={link.label}
+               <a key={link.label}
                 href={link.href}
                 className="text-white/90 text-base font-medium"
                 onClick={() => setIsOpen(false)}
@@ -216,7 +216,7 @@ const Navbar = ({ navbar }) => {
           <Button
             href={navbar.cta.href}
             variant="primary"
-            className="mt-2 text-sm bg-[#8a9a8f] hover:bg-[#98a89d] text-white rounded-full"
+            className="mt-2 w-full text-sm bg-[#8a9a8f] hover:bg-[#98a89d] text-white rounded-full"
           >
             {navbar.cta.label}
           </Button>

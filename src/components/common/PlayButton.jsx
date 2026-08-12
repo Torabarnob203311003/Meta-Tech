@@ -1,12 +1,12 @@
 // The single circular play button overlapping the hero image's top-center edge.
 const PlayButton = ({ size = "lg", onClick, className = "", ...rest }) => {
   const sizes = {
-    lg: "h-16 w-16 md:h-20 md:w-20",
-    sm: "h-14 w-14"
+    lg: "h-20 w-20 md:h-24 md:w-24",
+    sm: "h-14 w-14 md:h-16 md:w-16",
   };
   const accentSizes = {
-    lg: "h-9 w-9 md:h-11 md:w-11",
-    sm: "h-8 w-8"
+    lg: "h-10 w-10 md:h-12 md:w-12",
+    sm: "h-8 w-8 md:h-9 md:w-9",
   };
 
   return (

@@ -16,11 +16,10 @@ const About = ({ about }) => {
     <section className="bg-white py-10 md:py-16">
       <div className="container-max flex flex-col md:flex-row gap-4 md:gap-64">
         <p
-          className="shrink-0  text-[#161616] md:w-32"
+          className="shrink-0 text-[#161616] md:w-32"
           style={{
             fontFamily: "Manrope",
-       
-            fontSize: "20x",
+            fontSize: "20px",
             lineHeight: "30px",
             letterSpacing: "-0.9px",
           }}

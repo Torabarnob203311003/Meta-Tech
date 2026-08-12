@@ -12,23 +12,30 @@ const Hero = ({ hero }) => {
   if (!hero) return null;
 
   return (
-    <section className="hero-section bg-[#032019] font-['Bricolage_Grotesque'] text-white -mt-20 pt-10 md:pt-64 pb-12 md:pb-16">
-      <div className="max-w-[1440px] w-full mx-auto px-4 md:px-6">
-        <div className="hero-grid grid md:grid-cols-2 gap-8 md:gap-16 items-start">
-          <h1 className="hero-title font-['Bricolage_Grotesque'] font-[800] text-[78px] leading-[72px] tracking-[-0.05em] capitalize">
+    <section className="hero-section bg-[#032019] font-['Bricolage_Grotesque'] text-white pt-24 sm:pt-28 md:pt-36 lg:pt-44 xl:pt-56 pb-10 sm:pb-12 md:pb-14 lg:pb-16">
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 md:px-6 lg:px-8">
+        <div className="hero-grid grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 lg:gap-16 items-start">
+          <h1 className="hero-title font-['Bricolage_Grotesque'] font-[800] text-[32px] sm:text-[40px] md:text-[56px] lg:text-[68px] xl:text-[78px] leading-[36px] sm:leading-[44px] md:leading-[58px] lg:leading-[68px] xl:leading-[72px] tracking-[-0.05em] capitalize text-left">
             {hero.heading.map((part, idx) => (
-              <span key={idx} className={part.accent ? "text-accent" : "text-white"}>
+              <span
+                key={idx}
+                className={`${part.accent ? "text-accent" : "text-white"} block md:inline`}
+              >
                 {part.text}
               </span>
             ))}
           </h1>
 
-          <div className="hero-sub-block flex flex-col gap-6 md:pt-4">
-            <p className="hero-sub font-['Manrope'] font-medium text-[#FFFFFF]/80 text-[21px] leading-[1.25] w-[390px] tracking-[0.02em]">
+          <div className="hero-sub-block flex flex-col gap-4 sm:gap-6 md:pt-2 lg:pt-4">
+            <p className="hero-sub font-['Manrope'] font-medium text-[#FFFFFF]/80 text-[15px] sm:text-[16px] md:text-[18px] lg:text-[20px] xl:text-[21px] leading-[1.4] w-full md:w-[320px] lg:w-[360px] xl:w-[390px] tracking-[0.02em]">
               {hero.subtext}
             </p>
             <div className="hero-cta">
-              <Button className="rounded-xl" href={hero.cta.href} variant="primary">
+              <Button
+                className="w-full sm:w-auto rounded-xl"
+                href={hero.cta.href}
+                variant="primary"
+              >
                 {hero.cta.label}
               </Button>
             </div>
@@ -36,14 +43,13 @@ const Hero = ({ hero }) => {
         </div>
 
         {/* Single hero media component */}
-        <div className="hero-media relative mt-8 md:mt-36">
-          <div className="hero-image-container hero-media-card relative overflow-hidden rounded-3xl aspect-[16/9] md:aspect-[16/8] bg-[#032019]">
+        <div className="hero-media relative mt-6 sm:mt-8 md:mt-20 lg:mt-28 xl:mt-36">
+          <div className="hero-image-container hero-media-card relative overflow-hidden rounded-2xl sm:rounded-3xl aspect-[16/9] md:aspect-[16/8] bg-[#032019]">
             <img
               src={heroImage}
               alt="MetaTech technology team"
               className="hidden md:block h-full w-full rounded-lg object-cover"
             />
-            {/* Dedicated mobile hero visual — edge-to-edge on small screens */}
             <img
               src={mobileHeroImage}
               alt="MetaTech technology team"
@@ -51,20 +57,14 @@ const Hero = ({ hero }) => {
             />
           </div>
 
-          {/* Play button, using icon asset, sized to fully cover the underlying notch circle */}
- {/* Play button, using icon asset, sized to fully cover the underlying notch circle */}
-<button
-  type="button"
-  onClick={() => setIsVideoOpen(true)}
-  aria-label="Play video"
-  className="hero-play-btn absolute top-2   left-1/2 -translate-x-1/2 flex h-28 w-28 items-center justify-center rounded-full md:h-34 md:w-44"
->
-  <img
-    src={playIcon}
-    alt=""
-    className="h-full w-full object-contain"
-  />
-</button>
+          <button
+            type="button"
+            onClick={() => setIsVideoOpen(true)}
+            aria-label="Play video"
+            className="hero-play-btn absolute top-2 left-1/2 -translate-x-1/2 flex h-16 w-16 sm:h-20 sm:w-20 md:h-28 md:w-28 lg:h-32 lg:w-40 xl:h-34 xl:w-44 items-center justify-center rounded-full"
+          >
+            <img src={playIcon} alt="" className="h-full w-full object-contain" />
+          </button>
         </div>
       </div>
 

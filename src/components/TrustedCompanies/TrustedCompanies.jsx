@@ -21,17 +21,8 @@ const TrustedCompanies = ({ trustedCompanies }) => {
 
   return (
     <section className="bg-[#032019] text-white py-16 md:py-12">
-      <div className="container-max flex flex-col md:flex-row md:items-start gap-8 md:gap-96">
-        <p
-          className="shrink-0 md:w-62"
-          style={{
-            fontFamily: "Manrope",
-            fontWeight: 600,
-            fontSize: "22px",
-            lineHeight: "22px",
-            letterSpacing: "-0.10px",
-          }}
-        >
+      <div className="container-max flex flex-col md:flex-row md:items-start gap-8 md:gap-24">
+        <p className="shrink-0 md:w-62 text-[18px] md:text-[22px] font-semibold" style={{ fontFamily: "Manrope" }}>
           {headingParts?.map((part, i) => (
             <span key={i}>
               <span className={part.color === "accent" ? "text-accent" : "text-white"}>
@@ -46,15 +37,15 @@ const TrustedCompanies = ({ trustedCompanies }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y divide-white/15">
             {logos.map((logo, i) => (
               <div
-                key={`${logo.alt}-${i}`}
-                className="flex items-center justify-center min-h-[110px] px-6 py-8 md:min-h-[120px]"
-              >
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="max-h-11 w-auto object-contain md:max-h-11"
-                />
-              </div>
+                  key={`${logo.alt}-${i}`}
+                  className="flex items-center justify-center min-h-[80px] px-4 py-6 md:min-h-[120px]"
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="max-h-8 md:max-h-11 w-auto object-contain"
+                  />
+                </div>
             ))}
           </div>
         </div>
