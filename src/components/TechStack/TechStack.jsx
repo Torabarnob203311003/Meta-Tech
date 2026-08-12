@@ -24,7 +24,7 @@ import Html5Logo from "../../assets/icons/HTML5.png";
 // "scale" compensates for logos whose source PNG has extra transparent padding —
 // bump it up/down for any logo that still looks smaller/bigger than the rest once rendered.
 const TECH_STACK = [
-  { name: "React", logo: ReactLogo, scale: 1.6 },
+  { name: "React", logo: ReactLogo },
   { name: "Next.js", logo: NextLogo, scale: 1.8 },
   { name: "Tailwind CSS", logo: TailwindLogo, scale: 1.6 },
   { name: "TypeScript", logo: TypescriptLogo, scale: 1 },

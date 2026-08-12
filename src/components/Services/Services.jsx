@@ -10,44 +10,57 @@ const Services = ({ services, serviceCards }) => {
   const activeService = services.find((s) => s.id === activeId) || services[0];
 
   return (
-    <section id="services" className="bg-surface py-8 md:py-12">
+    <section id="services" className="bg-surface py-12 md:py-16">
       <div className="container-max">
-        {/* Tabs */}
-        <div className="flex overflow-x-auto no-scrollbar gap-2 mb-8 md:mb-12 md:justify-center">
-          {services.map((service) => {
-            const isActive = service.id === activeService.id;
-            return (
-              <button
-                key={service.id}
-                type="button"
-                onClick={() => setActiveId(service.id)}
-                className={`shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
-                  isActive
-                    ? "bg-black text-accent"
-                    : "bg-white text-black/70 hover:bg-black/5"
-                }`}
-              >
-                {service.tab}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active service content */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-          <span className="text-[6rem] md:text-[9rem] leading-none font-bold text-black/10">
-            {activeService.number}
-          </span>
+        <div className="grid md:grid-cols-[140px_1fr] gap-6 md:gap-64 items-center">
+          {/* Left: number */}
           <div>
-            <h3 className="text-2xl md:text-4xl font-semibold mb-3">
-              {activeService.title}
-            </h3>
-            <p className="text-black/60 text-base md:text-lg mb-6 max-w-xl">
-              {activeService.description}
-            </p>
-            <Button href={activeService.cta.href} variant="dark">
-              {activeService.cta.label}
-            </Button>
+            <span className="text-6xl md:text-9xl font-extrabold leading-none text-black">
+              {activeService.number}
+            </span>
+          </div>
+
+          {/* Right: tabs on top, then title/description/button below */}
+          <div>
+            {/* Tabs row */}
+            <div className="mb-6  flex md:mb-8">
+              <div className="flex items-center gap-3 overflow-x-auto no-scrollbar rounded-lg bg-white p-1 shadow-sm">
+                {services.map((service) => {
+                  const isActive = service.id === activeService.id;
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => setActiveId(service.id)}
+                      className={`shrink-0 rounded-xl px-10 py-3.5 text-xl font-semibold transition-colors ${
+                        isActive
+                          ? "bg-black text-accent"
+                          : "bg-transparent text-black/70 hover:text-black"
+                      }`}
+                    >
+                      {service.tab}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Title, description, button */}
+            <div>
+              <h3 className="mb-3 text-xl md:text-5xl font-bold text-black">
+                {activeService.title}
+              </h3>
+              <p className="mb-6 max-w-lg text-2xl text-black/60 md:text-lg">
+                {activeService.description}
+              </p>
+              <Button
+                href={activeService.cta.href}
+                variant="dark"
+                className="rounded-full bg-[#161616] px-5 py-2.5 text-md text-white hover:bg-accent   hover:text-black"
+              >
+                {activeService.cta.label}
+              </Button>
+            </div>
           </div>
         </div>
 
