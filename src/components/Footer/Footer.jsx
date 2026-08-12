@@ -1,34 +1,60 @@
-const Footer = ({ footer }) => {
-  if (!footer) return null;
+﻿import FooterLogo from "../../assets/images/Footer.png";
 
+const Footer = () => {
   return (
-    <footer id="footer" className="bg-black text-white pt-16 pb-8">
-      <div className="container-max">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-10 border-b border-white/10">
-          <nav className="flex flex-wrap gap-6" aria-label="Legal">
-            {footer.links.map((link) => (
-              <a key={link.label} href={link.href} className="text-white/60 text-sm hover:text-white">
-                {link.label}
-              </a>
-            ))}
+    <footer id="footer" className="relative bg-black text-white">
+      {/* Decorative top edge */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+
+      <div className="container-max relative z-10 px-4 pb-8 pt-6">
+
+        {/* Top row: copyright | legal links | social links */}
+        <div className="mb-12 flex flex-col items-center justify-between gap-4 border-b border-white/10 pb-6 text-[11px] uppercase tracking-[0.2em] md:flex-row md:text-xs">
+
+          {/* Left */}
+          <p className="text-white/60">
+            &copy;2022-2026 MetaTech LLC. All Rights Reserved
+          </p>
+
+          {/* Center */}
+          <nav className="flex gap-6" aria-label="Legal">
+            <a href="/terms" className="text-white/60 transition-colors hover:text-white">Terms of Use</a>
+            <a href="/privacy" className="text-white/60 transition-colors hover:text-white">Privacy Policy</a>
           </nav>
-          <nav className="flex flex-wrap gap-6" aria-label="Social media">
-            {footer.social.map((link) => (
-              <a key={link.label} href={link.href} className="text-white/60 text-sm hover:text-white">
-                {link.label}
-              </a>
-            ))}
+
+          {/* Right */}
+          <nav className="flex gap-6" aria-label="Social">
+            <a href="#facebook"   className="text-white/60 transition-colors hover:text-white">Facebook</a>
+            <a href="#linkedin"  className="text-white/60 transition-colors hover:text-white">LinkedIn</a>
+            <a href="#instagram" className="text-white/60 transition-colors hover:text-white">Instagram</a>
+            <a href="#youtube"   className="text-white/60 transition-colors hover:text-white">Youtube</a>
           </nav>
+
         </div>
 
-        <p className="text-white/40 text-xs mt-6">{footer.copyright}</p>
+        {/* Giant METATECH text */}
+        {/* <h2 className="font-sans text-[clamp(3rem,13vw,13rem)] font-black leading-none tracking-tighter select-none">
+          <span className="bg-gradient-to-b from-[#4ade80] via-[#22c55e] to-[#166534] bg-clip-text text-transparent">
+            META
+          </span>
+          <span className="bg-gradient-to-b from-[#ffffff] via-[#e2e2e2] to-[#888888] bg-clip-text text-transparent">
+            TECH
+          </span>
+        </h2> */}
 
-        <div
-          className="watermark-text font-bold leading-none mt-8 select-none"
-          style={{ fontSize: "clamp(3rem, 14vw, 11rem)" }}
-        >
-          {footer.watermark}
+        {/* Footer logo image with bottom fade into the black background */}
+        <div className="relative flex w-full justify-center overflow-hidden">
+          <img
+            src={FooterLogo}
+            alt="MetaTech"
+            className="h-auto w-full max-w-[1440px] select-none object-contain"
+            style={{
+              maskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 95%)",
+            }}
+          />
         </div>
+
       </div>
     </footer>
   );
