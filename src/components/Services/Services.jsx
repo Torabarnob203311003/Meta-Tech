@@ -47,10 +47,16 @@ const Services = ({ services, serviceCards }) => {
 
             {/* Title, description, button */}
             <div>
-              <h3 className="mb-3 text-xl md:text-5xl font-bold text-black">
+              <h3
+                className="mb-3 text-xl md:text-5xl font-bold text-black"
+                style={{ fontFamily: "Bricolage Grotesque" }}
+              >
                 {activeService.title}
               </h3>
-              <p className="mb-6 max-w-lg text-2xl text-black/60 md:text-lg">
+              <p
+                className="mb-6 max-w-lg text-2xl text-black/60 md:text-lg"
+                style={{ fontFamily: "Manrope" }}
+              >
                 {activeService.description}
               </p>
               <Button

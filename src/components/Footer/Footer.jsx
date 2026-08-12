@@ -9,38 +9,38 @@ const Footer = () => {
       <div className="container-max relative z-10 px-4 pb-4 pt-4">
 
         {/* Top row: copyright | legal links | social links */}
-        <div className="mb-8 flex flex-col items-center justify-between gap-4 border-b border-white/10 pb-6 text-[11px] uppercase tracking-[0.2em] md:flex-row md:text-xs">
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 pb-6 text-[11px] uppercase tracking-[0.2em] md:flex-row md:text-xs">
 
           {/* Left */}
-          <p className="text-white/60">
-            &copy;2022-2026 MetaTech LLC. All Rights Reserved
+          <p
+            className="text-white/60"
+            style={{
+              fontFamily: "Manrope",
+              fontWeight: 700,
+              fontSize: "14px",
+              lineHeight: "24px",
+              letterSpacing: "-0.7px",
+              textTransform: "none",
+            }}
+          >
+            &copy;2022-2026 <span className="text-accent">MetaTech LLC</span>. All Rights Reserved
           </p>
 
           {/* Center */}
           <nav className="flex gap-6" aria-label="Legal">
-            <a href="/terms" className="text-white/60 transition-colors hover:text-white">Terms of Use</a>
-            <a href="/privacy" className="text-white/60 transition-colors hover:text-white">Privacy Policy</a>
+            <a href="/terms" className="text-white/60 underline transition-colors hover:text-white">Terms of Use</a>
+            <a href="/privacy" className="text-white/60 underline transition-colors hover:text-white">Privacy Policy</a>
           </nav>
 
           {/* Right */}
           <nav className="flex gap-6" aria-label="Social">
-            <a href="#facebook"   className="text-white/60 transition-colors hover:text-white">Facebook</a>
-            <a href="#linkedin"  className="text-white/60 transition-colors hover:text-white">LinkedIn</a>
-            <a href="#instagram" className="text-white/60 transition-colors hover:text-white">Instagram</a>
-            <a href="#youtube"   className="text-white/60 transition-colors hover:text-white">Youtube</a>
+            <a href="#facebook"   className="text-white/60 underline transition-colors hover:text-white">Facebook</a>
+            <a href="#linkedin"  className="text-white/60 underline transition-colors hover:text-white">LinkedIn</a>
+            <a href="#instagram" className="text-white/60 underline transition-colors hover:text-white">Instagram</a>
+            <a href="#youtube"   className="text-white/60 underline transition-colors hover:text-white">Youtube</a>
           </nav>
 
         </div>
-
-        {/* Giant METATECH text */}
-        {/* <h2 className="font-sans text-[clamp(3rem,13vw,13rem)] font-black leading-none tracking-tighter select-none">
-          <span className="bg-gradient-to-b from-[#4ade80] via-[#22c55e] to-[#166534] bg-clip-text text-transparent">
-            META
-          </span>
-          <span className="bg-gradient-to-b from-[#ffffff] via-[#e2e2e2] to-[#888888] bg-clip-text text-transparent">
-            TECH
-          </span>
-        </h2> */}
 
         {/* Footer logo image with bottom fade into the black background */}
         <div className="relative flex w-full justify-center overflow-hidden">

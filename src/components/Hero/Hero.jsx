@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Button from "../common/Button";
-import PlayButton from "../common/PlayButton";
 import VideoModal from "./VideoModal";
 import heroImage from "../../assets/images/banner_image.png";
+import playIcon from "../../assets/icons/play.png";
 import "./Hero.css";
 
 const Hero = ({ hero }) => {
@@ -36,23 +36,28 @@ const Hero = ({ hero }) => {
 
         {/* Single hero media component */}
         <div className="relative mt-8 md:mt-36">
-          {/* Image container — concave top-center notch via .hero-image-container
-              mask in Hero.css. The image carries the METATECH typography itself,
-              so no extra text overlay is added. */}
           <div className="hero-image-container relative overflow-hidden rounded-3xl aspect-[16/9] md:aspect-[16/8] bg-[#032019]">
             <img
               src={heroImage}
               alt="MetaTech technology team"
-              className="h-full w-full object-cover"
+              className="h-full w-full rounded-lg object-cover"
             />
           </div>
 
-          {/* The one and only play button */}
-          <PlayButton
-            className="hero-play-button"
-            size="lg"
-            onClick={() => setIsVideoOpen(true)}
-          />
+          {/* Play button, using icon asset, sized to fully cover the underlying notch circle */}
+ {/* Play button, using icon asset, sized to fully cover the underlying notch circle */}
+<button
+  type="button"
+  onClick={() => setIsVideoOpen(true)}
+  aria-label="Play video"
+  className="absolute top-2   left-1/2 -translate-x-1/2 flex h-28 w-28 items-center justify-center rounded-full md:h-34 md:w-44"
+>
+  <img
+    src={playIcon}
+    alt=""
+    className="h-full w-full object-contain"
+  />
+</button>
         </div>
       </div>
 
