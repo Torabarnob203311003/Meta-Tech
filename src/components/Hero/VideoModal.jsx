@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import "./Hero.css";
+import heroVideo from "../../assets/vedio/Hey.mp4";
 
 // Single, easily-replaceable video source.
 // Overridden by the backend API's hero.videoUrl when one is provided.
-const DEFAULT_VIDEO_URL =
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+const DEFAULT_VIDEO_URL = heroVideo;
 
 const VideoModal = ({ open, onClose, videoUrl = DEFAULT_VIDEO_URL }) => {
   const videoRef = useRef(null);
@@ -77,6 +77,7 @@ const VideoModal = ({ open, onClose, videoUrl = DEFAULT_VIDEO_URL }) => {
             controls
             autoPlay
             playsInline
+            muted={false}
           />
         </div>
       </div>

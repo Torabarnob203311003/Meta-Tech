@@ -62,7 +62,7 @@ const Services = ({ services, serviceCards }) => {
               <Button
                 href={activeService.cta.href}
                 variant="dark"
-                className="w-full sm:w-auto rounded-full bg-[#161616] px-4 py-3 sm:px-5 sm:py-3 md:px-6 md:py-3 text-sm md:text-md text-white hover:bg-accent hover:text-black"
+                className="w-full sm:w-auto rounded-full bg-[#161616] px-4 py-3 sm:px-5 sm:py-3 md:px-6 md:py-3 text-sm md:text-md text-white hover:bg-black hover:text-white"
               >
                 {activeService.cta.label}
               </Button>

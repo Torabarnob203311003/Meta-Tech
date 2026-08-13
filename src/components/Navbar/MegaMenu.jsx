@@ -43,19 +43,24 @@ const MegaMenu = ({
                   aria-hidden="true"
                 />
 
-                {/* Title, top-left aligned to match the reference layout */}
-                <div className="relative flex h-full flex-col justify-start p-5">
-                  <h3 className="max-w-[85%] text-lg font-bold leading-snug text-white">
+                {/* Title — centered by default, slides to top on hover and reveals the description */}
+                <div className="relative flex h-full flex-col items-center justify-center p-5 transition-all duration-300 ease-out group-hover:items-start group-hover:justify-start">
+                  <h3 className="max-w-[85%] text-center text-lg font-bold leading-snug text-white transition-all duration-300 ease-out group-hover:text-left">
                     {category.title === "Data & AI"
                       ? "Data+AI First Innovation"
                       : category.title === "Technology"
                       ? "Custom Software Development"
                       : "Tech Staff Augmentation"}
                   </h3>
+
+                  {/* Description, revealed on hover */}
+                  <p className="mt-2 max-h-0 max-w-[90%] overflow-hidden text-center text-sm leading-snug text-white/80 opacity-0 transition-all duration-300 ease-out group-hover:max-h-28 group-hover:text-left group-hover:opacity-100">
+                    {category.description}
+                  </p>
                 </div>
 
-                {/* Sub-links, bottom aligned */}
-                <div className="relative mt-auto flex flex-wrap gap-x-3 gap-y-1 p-5 pt-0">
+                {/* Sub-links, bottom aligned — fade in on hover */}
+                <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-x-3 gap-y-1 p-5 pt-0 opacity-0 transition duration-300 ease-out group-hover:opacity-100">
                   {category.items.map((item) => (
                     <span
                       key={item.title}

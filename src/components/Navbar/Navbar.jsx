@@ -115,6 +115,8 @@ const Navbar = ({ navbar }) => {
     {
       title: "Data & AI",
       image: section1,
+      description:
+        "Practical strategy and custom models to put AI and data to work across your business.",
       items: [
         {
           title: "AI Consulting",
@@ -145,6 +147,8 @@ const Navbar = ({ navbar }) => {
     {
       title: "Technology",
       image: section2,
+      description:
+        "Purpose-built software, web, mobile and cloud solutions engineered to scale with you.",
       items: [
         {
           title: "Custom Software",
@@ -175,6 +179,8 @@ const Navbar = ({ navbar }) => {
     {
       title: "Talent & Staffing",
       image: section3,
+      description:
+        "Senior engineers and specialists embedded into your team, ready to ship from day one.",
       items: [
         {
           title: "Tech Staffing",
@@ -300,7 +306,7 @@ const Navbar = ({ navbar }) => {
           <Button
             href={navbar.cta.href}
             variant="primary"
-            className="text-sm bg-[#FFFFFF40]/25 hover:bg-[#55e07f] text-white rounded-full"
+            className="text-sm bg-white hover:[#FFFFFF40]/25 text-#55e07f   rounded-full"
           >
             {navbar.cta.label}
           </Button>
@@ -384,15 +390,19 @@ const Navbar = ({ navbar }) => {
                           <img
                             src={category.image}
                             alt={category.title}
-                            className="absolute inset-0 h-full w-full object-cover opacity-60 group-hover:opacity-100"
+                            className="absolute inset-0 h-full w-full object-cover opacity-100"
                             loading="lazy"
                           />
 
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 opacity-90" aria-hidden="true" />
 
-                          <div className="relative p-4">
-                            <h3 className="text-sm font-bold text-white">
-                              {category.title}
+                          <div className="relative flex h-full flex-col justify-start p-5">
+                            <h3 className="max-w-[85%] text-lg font-bold leading-snug text-white">
+                              {category.title === "Data & AI"
+                                ? "Data+AI First Innovation"
+                                : category.title === "Technology"
+                                ? "Custom Software Development"
+                                : "Tech Staff Augmentation"}
                             </h3>
                             <div className="mt-3 flex flex-wrap gap-2">
                               {category.items.slice(0, 3).map((item) => (
