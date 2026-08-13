@@ -16,6 +16,7 @@ const About = ({ about }) => {
     <section className="bg-white py-10 md:py-16">
       <div className="container-max flex flex-col md:flex-row gap-4 md:gap-64">
         <p
+          data-reveal="left"
           className="shrink-0 text-[#161616] md:w-32"
           style={{
             fontFamily: "Manrope",
@@ -26,7 +27,7 @@ const About = ({ about }) => {
         >
           {about.label}
         </p>
-        <p className="about-title max-w-2xl text-[#000000]">
+        <p data-reveal="right" style={{ transitionDelay: "100ms" }} className="about-title max-w-2xl text-[#000000]">
           <span
             style={{
               fontFamily: "Bricolage Grotesque",
