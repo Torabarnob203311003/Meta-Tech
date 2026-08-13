@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import Button from "../common/Button";
 import Logo from "../../assets/logos/Logo.png";
 import MegaMenu from "./MegaMenu";
-import { solutionCategories } from "./menuData";
+import section1 from "../../assets/images/section1.png";
+import section2 from "../../assets/images/section2.png";
+import section3 from "../../assets/images/section3.png";
+import hamburg from "../../assets/icons/hamburg.png";
 import "./navbar.css";
 
 const Navbar = ({ navbar }) => {
@@ -107,6 +110,99 @@ const Navbar = ({ navbar }) => {
         );
     }
   };
+
+  const solutionCategories = [
+    {
+      title: "Data & AI",
+      image: section1,
+      items: [
+        {
+          title: "AI Consulting",
+          description: "Practical strategy to adopt AI where it creates real, measurable value.",
+          icon: "sparkle",
+          href: "#services",
+        },
+        {
+          title: "Data Analytics",
+          description: "Turn raw data into decisions with dashboards your team actually trusts.",
+          icon: "chart",
+          href: "#services",
+        },
+        {
+          title: "Machine Learning",
+          description: "Custom models trained on your data to predict, classify, and optimize.",
+          icon: "cpu",
+          href: "#services",
+        },
+        {
+          title: "AI Automation",
+          description: "Automate repetitive work end-to-end and free your team for bigger things.",
+          icon: "bolt",
+          href: "#services",
+        },
+      ],
+    },
+    {
+      title: "Technology",
+      image: section2,
+      items: [
+        {
+          title: "Custom Software",
+          description: "Purpose-built applications engineered to be maintained, not just launched.",
+          icon: "code",
+          href: "#services",
+        },
+        {
+          title: "Web Development",
+          description: "Fast, accessible and scalable websites and web apps on modern stacks.",
+          icon: "globe",
+          href: "#services",
+        },
+        {
+          title: "Mobile Development",
+          description: "Native-quality iOS and Android apps your customers will love to use.",
+          icon: "phone",
+          href: "#services",
+        },
+        {
+          title: "Cloud Solutions",
+          description: "Cloud-native architecture that scales with you and stays secure.",
+          icon: "cloud",
+          href: "#services",
+        },
+      ],
+    },
+    {
+      title: "Talent & Staffing",
+      image: section3,
+      items: [
+        {
+          title: "Tech Staffing",
+          description: "Senior engineers and specialists embedded into your team on demand.",
+          icon: "users",
+          href: "#footer",
+        },
+        {
+          title: "Dedicated Developers",
+          description: "Full-time remote engineers aligned to your roadmap and your culture.",
+          icon: "person",
+          href: "#footer",
+        },
+        {
+          title: "Engineering Teams",
+          description: "Pre-assembled, cross-functional squads ready to ship from day one.",
+          icon: "team",
+          href: "#footer",
+        },
+        {
+          title: "IT Consulting",
+          description: "Expert guidance to modernize systems, cut cost and de-risk delivery.",
+          icon: "compass",
+          href: "#footer",
+        },
+      ],
+    },
+  ];
 
   const openTimer = useRef(null);
   const closeTimer = useRef(null);
@@ -227,11 +323,7 @@ const Navbar = ({ navbar }) => {
               <line x1="18" y1="6" x2="6" y2="18" />
             </svg>
           ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
+            <img src={hamburg} alt="Open menu" className="h-6 w-6 object-contain" />
           )}
         </button>
 
@@ -279,36 +371,41 @@ const Navbar = ({ navbar }) => {
                 </button>
 
                 {mobileSolutionsOpen && (
-                  <div className="mt-3 ml-1 border-l border-white/15 pl-4 flex flex-col gap-4">
-                    {solutionCategories.map((category) => (
-                      <div key={category.title}>
-                        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
-                          {category.title}
-                        </p>
-                        <div className="space-y-3">
-                          {category.items.map((item) => (
-                            <a
-                              key={item.title}
-                              href={item.href || "#"}
-                              className="group flex items-start gap-3 rounded-3xl border border-white/10 bg-white/5 p-3 transition hover:bg-white/10"
-                              onClick={() => setIsOpen(false)}
-                            >
-                              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-2xl bg-white/10 text-white">
-                                {renderIcon(item.icon)}
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block text-sm font-semibold text-white/90 group-hover:text-white">
-                                  {item.title}
+                  <div className="mt-3 ml-1 pl-0 grid gap-4">
+                    {solutionCategories.map((category) => {
+                      const firstItem = category.items?.[0];
+                      return (
+                        <a
+                          key={category.title}
+                          href={firstItem?.href || "#services"}
+                          onClick={() => setIsOpen(false)}
+                          className="group relative block overflow-hidden rounded-2xl bg-black/30"
+                        >
+                          <img
+                            src={category.image}
+                            alt={category.title}
+                            className="absolute inset-0 h-full w-full object-cover opacity-60 group-hover:opacity-100"
+                            loading="lazy"
+                          />
+
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 opacity-90" aria-hidden="true" />
+
+                          <div className="relative p-4">
+                            <h3 className="text-sm font-bold text-white">
+                              {category.title}
+                            </h3>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {category.items.slice(0, 3).map((item) => (
+                                <span key={item.title} className="inline-flex items-center gap-2 rounded-md bg-white/10 px-2 py-1 text-xs text-white">
+                                  <span className="h-4 w-4 flex-none text-white">{renderIcon(item.icon)}</span>
+                                  <span className="truncate">{item.title}</span>
                                 </span>
-                                <span className="mt-1 block text-xs leading-5 text-white/60">
-                                  {item.description}
-                                </span>
-                              </span>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
+                              ))}
+                            </div>
+                          </div>
+                        </a>
+                      );
+                    })}
                   </div>
                 )}
               </div>

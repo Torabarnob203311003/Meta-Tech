@@ -20,7 +20,7 @@ const TrustedCompanies = ({ trustedCompanies }) => {
   const headingParts = trustedCompanies?.headingParts;
 
   return (
-    <section className="bg-[#032019] text-white py-16 md:py-12">
+    <section className="bg-[#032019] text-white py-8 md:py-12">
       <div className="container-max flex flex-col md:flex-row md:items-start gap-8 md:gap-24">
         <p className="shrink-0 md:w-62 text-[18px] md:text-[22px] font-semibold" style={{ fontFamily: "Manrope" }}>
           {headingParts?.map((part, i) => (

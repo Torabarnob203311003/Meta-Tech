@@ -1,21 +1,7 @@
 // Reusable "Solutions" mega menu for the desktop navbar.
-import { solutionCategories } from "./menuData";
-
-// Demo images — replace these with your real category images.
-// (Tip: move this into menuData.js as an `image` field per category
-// so content + assets live in one place.)
-const demoImages = {
-  "Data & AI":
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
-  Technology:
-    "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-  "Talent & Staffing":
-    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop",
-};
-
 const MegaMenu = ({
   open = false,
-  categories = solutionCategories,
+  categories = [],
   onSelect = () => {},
   onMouseEnter,
   onMouseLeave,
@@ -34,7 +20,7 @@ const MegaMenu = ({
         <div className="grid gap-4 md:grid-cols-3">
           {categories.map((category) => {
             const firstItem = category.items?.[0];
-            const image = category.image || demoImages[category.title];
+            const image = category.image;
 
             return (
               

@@ -6,7 +6,7 @@ const Footer = () => {
       {/* Decorative top edge */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
-      <div className="container-max relative z-10 px-4 pb-6 pt-4">
+      <div className="container-max relative z-10 px-4 pb-[20px] pt-4">
 
         {/* Mobile stacked footer (only on small screens) */}
         <div className="md:hidden flex flex-col gap-6 text-left text-sm text-white/80">
@@ -18,7 +18,13 @@ const Footer = () => {
           <div className="border-t border-white/10 pt-3" />
 
           <nav className="flex flex-col gap-3">
-            <a href="#linkedin">Linkedin</a>
+            <a
+              href="https://www.linkedin.com/posts/datacruncher_our-team-came-together-for-a-wonderful-iftar-activity-7438856523478622208-rBF6?utm_source=share&utm_medium=member_desktop&rcm=ACoAADPDjWIBH9NCchdQY5uRLy-46y9SKUd79TE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Linkedin
+            </a>
             <a href="#youtube">Youtube</a>
             <a href="#instagram">Instagram</a>
             <a href="#facebook">Facebook</a>
@@ -64,7 +70,14 @@ const Footer = () => {
 
           <nav className="flex gap-6" aria-label="Social">
             <a href="#facebook" className="text-white/60 underline transition-colors hover:text-white">Facebook</a>
-            <a href="#linkedin" className="text-white/60 underline transition-colors hover:text-white">LinkedIn</a>
+            <a
+              href="https://www.linkedin.com/posts/datacruncher_our-team-came-together-for-a-wonderful-iftar-activity-7438856523478622208-rBF6?utm_source=share&utm_medium=member_desktop&rcm=ACoAADPDjWIBH9NCchdQY5uRLy-46y9SKUd79TE"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/60 underline transition-colors hover:text-white"
+            >
+              LinkedIn
+            </a>
             <a href="#instagram" className="text-white/60 underline transition-colors hover:text-white">Instagram</a>
             <a href="#youtube" className="text-white/60 underline transition-colors hover:text-white">Youtube</a>
           </nav>
